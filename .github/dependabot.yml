@@ -1,11 +1,22 @@
+# Dependabot is deliberately scoped to github-actions only: action pins are
+# updated by grouped minor/patch PRs, while source dependencies stay pinned
+# exactly and are moved deliberately after review (see echemage for rationale).
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
     open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: chore(actions)
+      include: scope
     groups:
-      github-actions:
-        patterns:
-          - '*'
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
